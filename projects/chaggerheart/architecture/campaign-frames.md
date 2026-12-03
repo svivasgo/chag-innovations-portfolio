@@ -73,21 +73,21 @@ The registry is a `Map` populated at startup by a registration function. Pattern
 
 ---
 
-## The Six Official Frames
+## The Six SRD Frames
 
-The app ships with six frames from the Daggerheart SRD:
+The app ships with the six campaign frames from the Daggerheart SRD. Here is how each maps onto the pattern components:
 
-**The Witherwild** (complexity 1 of 4) — A forest-horror setting. Uses `TokenPool` to track Wither tokens that accumulate when players take Withered damage, `DayNightCycle` for week-long environmental phases, `DiseaseTracker` for a five-stage illness, and `PassiveInfo` for six local deities.
+**A forest-horror frame** (complexity 1 of 4). Uses `TokenPool` to track corruption tokens that accumulate as players take a setting-specific damage type, `DayNightCycle` for week-long environmental phases, `DiseaseTracker` for a five-stage illness, and `PassiveInfo` for six local deities.
 
-**Five Banners Burning** (complexity 2 of 4) — A political-military setting. Uses `FactionRelations` for standing with five warring factions and `ObjectiveCountdown` for war objective progress.
+**A political-military frame** (complexity 2 of 4). Uses `FactionRelations` for standing with five warring factions and `ObjectiveCountdown` for war objective progress.
 
-**Beast Feast** (complexity 2 of 4) — A monster-hunting setting centered on cooking. Uses `ResourceHarvest` for ingredient gathering after combat, `FlavorCooking` for a dice-matching crafting minigame, and `NpcService` for a travelling restaurateur who trades in meals for mechanical benefits.
+**A monster-hunting frame centered on cooking** (complexity 2 of 4). Uses `ResourceHarvest` for ingredient gathering after combat, `FlavorCooking` for a dice-matching crafting minigame, and `NpcService` for a travelling restaurateur who trades in meals for mechanical benefits.
 
-**Age of Umbra** (complexity 3 of 4) — A death-haunted setting. Uses `TokenPool` for Soul Blight, a permanent death curse that accumulates when characters die and return.
+**A death-haunted frame** (complexity 3 of 4). Uses `TokenPool` for a permanent death curse that accumulates when characters die and return.
 
-**Motherboard** (complexity 3 of 4) — A cyberpunk-inflected setting. Uses `TokenPool` for an optional virus corruption track on ranger companions, `PassiveInfo` for tech-as-magic lore, and `EquipmentOverride` for augment-based gear.
+**A cyberpunk-inflected frame** (complexity 3 of 4). Uses `TokenPool` for an optional virus corruption track on ranger companions, `PassiveInfo` for tech-as-magic lore, and `EquipmentOverride` for augment-based gear.
 
-**Colossus of the Drylands** (complexity 4 of 4) — A titan-hunting setting. Uses `ColossalAdversary` for segment-based combat against giant creatures, `ResourceHarvest` for mining essentia from defeated colossi, `ObjectiveCountdown` for a nine-shard quest, and `PassiveInfo` for lore on the nine colossi.
+**A titan-hunting frame** (complexity 4 of 4). Uses `ColossalAdversary` for segment-based combat against giant creatures, `ResourceHarvest` for mining essentia from defeated colossi, `ObjectiveCountdown` for a nine-shard quest, and `PassiveInfo` for lore on the nine colossi.
 
 ---
 

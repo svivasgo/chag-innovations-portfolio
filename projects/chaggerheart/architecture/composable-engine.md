@@ -203,7 +203,7 @@ All buttons use `DomainCardButton`. All containers use the existing wrapper comp
 
 The engine is what makes the Homebrew Workshop viable as a product. The visual composer (a 7-step wizard) builds composed mechanic JSON. A live preview step renders the mechanic using `ComposedMechanicRenderer` against a mock character, so creators see exactly what they're building before saving.
 
-The **Balance Check** feature sends the composed JSON to a Cloud Function backed by Gemini 2.0 Flash, which analyzes it against the SRD corpus and returns a structured pass/warn/fail report. This gives creators meaningful feedback on whether their mechanic is within the expected power range.
+The **Balance Check** feature sends the composed JSON to a Cloud Function backed by Gemini 2.5 Flash, which analyzes it against the SRD corpus and returns a structured pass/warn/fail report. This gives creators meaningful feedback on whether their mechanic is within the expected power range.
 
 The **Brewmaster** is an opt-in chat panel (never called "AI" in the UI; it's an NPC crafter persona) that generates composed mechanic JSON from a conversation. The output is a config that can be opened directly in the composer for review and editing.
 

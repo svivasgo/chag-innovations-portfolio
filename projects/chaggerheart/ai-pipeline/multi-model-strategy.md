@@ -10,12 +10,12 @@ This document covers the product reasoning behind each model choice and how prom
 
 ## The Features
 
-### 1. Chronicle Session Notes (LangGraph + Gemini 2.0 Flash)
+### 1. Chronicle Session Notes (LangGraph + Gemini 2.5 Flash)
 
 **What it does**: Transforms 3-hour session audio into structured notes via a 5-agent pipeline.
-**Why this model**: The pipeline processes long transcripts (10,000+ tokens of input) and needs to produce structured, multi-format output across five sequential stages. Gemini 2.0 Flash handles long context well at low cost. The pipeline architecture is detailed in [LangGraph Agents](langgraph-agents.md).
+**Why this model**: The pipeline processes long transcripts (10,000+ tokens of input) and needs to produce structured, multi-format output across five sequential stages. Gemini 2.5 Flash handles long context well at low cost. The pipeline architecture is detailed in [LangGraph Agents](langgraph-agents.md).
 **Cost**: ~$0.01 per session processed.
-**Interaction pattern**: Fully automated. The user clicks "end session" and gets notes delivered to the web app within 8 seconds.
+**Interaction pattern**: Fully automated. The user clicks "end session" and gets notes delivered to the web app in under 30 seconds.
 
 ### 2. Brewmaster NPC Chat (Gemini 2.5)
 
@@ -24,25 +24,25 @@ This document covers the product reasoning behind each model choice and how prom
 **Cost**: ~$0.002 per conversation.
 **Interaction pattern**: Multi-turn chat with structured output. The player describes what they want, the Brewmaster proposes, the player edits, repeat until satisfied.
 
-### 3. Beast Feast Recipe Generation (Gemini 2.0 Flash)
+### 3. Beast Feast Recipe Generation (Gemini 2.5 Flash)
 
 **What it does**: Generates in-game cooking recipes from ingredient lists for the Beast Feast campaign frame's cooking minigame.
 **Why this model**: The task is straightforward: take a list of ingredients and produce a structured recipe with flavor text and mechanical effects. Flash is fast and cheap for this single-turn, low-complexity generation.
 **Cost**: ~$0.0002 per recipe.
 **Interaction pattern**: Single-turn generation with intelligent caching. A 7-day cache with ingredient-based keys eliminates redundant API calls. Rate limited to 5 generations per campaign per day.
 
-### 4. Homebrew Balance Checking (Gemini 2.0 Flash)
+### 4. Homebrew Balance Checking (Gemini 2.5 Flash)
 
 **What it does**: Compares user-created mechanics against the official SRD corpus and flags significant power imbalances with specific reasoning.
 **Why this model**: The balance checker needs to compare structured JSON configs against reference data and produce analytical output. This is a classification-with-explanation task, well-suited to Flash's speed and cost profile.
 **Cost**: ~$0.001 per check.
 **Interaction pattern**: Triggered after a homebrew mechanic is saved. Results are cached for 7 days. Advisory feedback, not blocking.
 
-### 5. Character Portraits (Imagen 3 + Replicate SDXL)
+### 5. Character Portraits (Gemini 2.5 Flash Image + Replicate SDXL)
 
 **What it does**: Generates watercolor-style character portraits from character sheet data (ancestry, class, subclass, appearance, pronouns).
-**Why two models**: Imagen 3 produces higher-quality images but costs 9x more per generation ($0.02 vs. $0.0023). SDXL is the default for casual use. Imagen 3 is available as an opt-in for users who want higher fidelity. The user selects the model from a dropdown; the prompt builder and display pipeline are identical for both.
-**Cost**: $0.0023 (SDXL) or $0.02 (Imagen 3) per portrait.
+**Why two models**: Gemini 2.5 Flash Image produces higher-quality images at a higher cost per generation. SDXL is the default for casual use, and the Gemini model is an opt-in for users who want higher fidelity. The user selects the model from a dropdown; the prompt builder and display pipeline are identical for both.
+**Cost**: $0.0023 per portrait on SDXL; more on the Gemini model.
 **Interaction pattern**: On-demand generation with a pre-generation customization step where the user can modify the prompt. Portraits are cached per character to avoid redundant generation.
 
 ---

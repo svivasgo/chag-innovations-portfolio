@@ -37,8 +37,8 @@ graph TB
     end
 
     subgraph "AI Services"
-        GEMINI[Gemini 2.0 Flash]
-        IMAGEN[Imagen 3]
+        GEMINI[Gemini 2.5 Flash]
+        IMAGEN[Gemini 2.5 Flash Image]
     end
 
     subgraph "External"
@@ -143,10 +143,10 @@ AI features route through Cloud Functions to keep API credentials server-side. C
 
 | Feature | Model | Input | Output |
 |---------|-------|-------|--------|
-| Homebrew Balance Check | Gemini 2.0 Flash | Composed mechanic JSON | Pass/warn/fail report vs. SRD corpus |
-| Brewmaster Chat | Gemini 2.0 Flash | User prompt + campaign context | Composed mechanic JSON config |
-| AI Recipe Generation (Beast Feast) | Gemini 2.0 Flash | Ingredients + dietary tags | Three recipe options with flavor text |
-| Scene Image Generation | Imagen 3 | Scene description + character descriptions | 16:9 scene image |
+| Homebrew Balance Check | Gemini 2.5 Flash | Composed mechanic JSON | Pass/warn/fail report vs. SRD corpus |
+| Brewmaster Chat | Gemini 2.5 Flash | User prompt + campaign context | Composed mechanic JSON config |
+| AI Recipe Generation (Beast Feast) | Gemini 2.5 Flash | Ingredients + dietary tags | Three recipe options with flavor text |
+| Scene Image Generation | Gemini 2.5 Flash Image | Scene description + character descriptions | 16:9 scene image |
 
 AI usage is tracked per user per month and capped by subscription tier.
 

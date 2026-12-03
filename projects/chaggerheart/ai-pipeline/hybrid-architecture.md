@@ -103,7 +103,7 @@ The Python service is stateless per request. All persistent state lives in the d
 
 The Discord bot runs on a persistent host because Discord requires a continuously open WebSocket connection. Deploying it on a scale-to-zero platform would cause the bot to go offline between sessions.
 
-The Python AI service, by contrast, only needs to run when a session finishes. A scale-to-zero container host is cost-effective here: the service spins up on demand, processes the transcript (roughly 8 seconds for a 3-hour session), and scales back down.
+The Python AI service, by contrast, only needs to run when a session finishes. A scale-to-zero container host is cost-effective here: the service spins up on demand, processes the transcript (under 30 seconds for a 3-hour session), and scales back down.
 
 ---
 

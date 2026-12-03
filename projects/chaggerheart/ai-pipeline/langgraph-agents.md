@@ -197,7 +197,7 @@ This is the last step because the split requires understanding both what was wri
 }
 ```
 
-Total processing time for a 3-hour session is roughly 8 seconds.
+Total processing time for a 3-hour session is under 30 seconds.
 
 ---
 

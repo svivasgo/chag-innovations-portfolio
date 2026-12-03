@@ -78,7 +78,7 @@ The migration used dual-path routing: the engine checks its registry first, then
 
 Session analysis needs two things that do not live well in the same runtime: a Discord bot that records audio and stays connected to a WebSocket, and a multi-agent LLM pipeline that processes transcripts into structured notes.
 
-The [hybrid architecture](ai-pipeline/) keeps Node.js for Discord event handling, voice recording, and transcription (where its ecosystem is strongest), and Python for the LangGraph agent pipeline (where the AI/ML ecosystem is strongest). The boundary is a single HTTP call. The Python service runs on a scale-to-zero container, so it only costs money when processing a session. A 3-hour session processes in roughly 8 seconds.
+The [hybrid architecture](ai-pipeline/) keeps Node.js for Discord event handling, voice recording, and transcription (where its ecosystem is strongest), and Python for the LangGraph agent pipeline (where the AI/ML ecosystem is strongest). The boundary is a single HTTP call. The Python service runs on a scale-to-zero container, so it only costs money when processing a session. A 3-hour session processes in under 30 seconds.
 
 ### Campaign frames as a pattern registry
 
@@ -96,7 +96,7 @@ Instead, the system uses a [registry of 14 reusable pattern components](architec
 
 Chaggerheart operates under the Darrington Press Community Gaming License (DPCGL). Violations (wrong trademark usage, missing attribution, unapproved artwork) could mean losing the right to publish. For a solo developer who is also the only reviewer, manual compliance checks are unreliable.
 
-The solution was to [encode the rules as executable checks](quality/compliance-tooling.md) that run on every commit via pre-commit hooks. Six deterministic rules cover button component usage, feature detection patterns, z-index conventions, dialog APIs, domain card config completeness, and barrel export coverage. Nine additional rules cover campaign frame integrity. The same rules run as Jest tests in CI. Legal constraint and code quality standards turned out to enforce the same things.
+The solution was to [encode the rules as executable checks](quality/compliance-tooling.md) that run on every commit via pre-commit hooks. Six deterministic rules cover button component usage, feature detection patterns, z-index conventions, dialog APIs, domain card config completeness, and barrel export coverage. Nine additional rules cover campaign frame integrity. The same rules also run as Jest tests in the test suite. Legal constraint and code quality standards turned out to enforce the same things.
 
 ## Technical Architecture
 
@@ -116,9 +116,9 @@ graph TB
     end
 
     subgraph "AI Services"
-        GEMINI[Gemini 2.0 Flash]
+        GEMINI[Gemini 2.5 Flash]
         GEMINI25[Gemini 2.5]
-        IMAGEN[Imagen 3]
+        IMAGEN[Gemini 2.5 Flash Image]
         SDXL[Replicate SDXL]
         LANGGRAPH[LangGraph Pipeline]
     end
@@ -142,15 +142,15 @@ The React frontend communicates with Firebase for auth, persistence, and real-ti
 
 The [Chronicle pipeline](ai-pipeline/) is a 5-agent LangGraph workflow that transforms raw session transcripts into structured notes. An Extraction agent parses the transcript into typed game events. An Analysis agent identifies story beats, character moments, and GM-sensitive information. A Formatting agent writes the prose. A Summary agent generates a "Previously On..." recap. A GM Filter agent splits the output into player-safe notes and GM-only notes that include plot-sensitive details.
 
-Beyond session analysis, four other AI features serve distinct product needs: a [Brewmaster NPC chat](homebrew-workshop.md) that helps users design homebrew mechanics through natural language conversation, homebrew balance checking that compares user-created content against the official game corpus, AI recipe generation for the Beast Feast cooking minigame, and character portrait generation via Imagen 3. Each feature uses a different model and interaction pattern, chosen based on the task's complexity, latency requirements, and cost profile. The full [multi-model strategy](ai-pipeline/multi-model-strategy.md) documents the reasoning behind each choice.
+Beyond session analysis, four other AI features serve distinct product needs: a [Brewmaster NPC chat](homebrew-workshop.md) that helps users design homebrew mechanics through natural language conversation, homebrew balance checking that compares user-created content against the official game corpus, AI recipe generation for the Beast Feast cooking minigame, and character portrait generation via Gemini 2.5 Flash Image and SDXL. Each feature uses a different model and interaction pattern, chosen based on the task's complexity, latency requirements, and cost profile. The full [multi-model strategy](ai-pipeline/multi-model-strategy.md) documents the reasoning behind each choice.
 
 The [Homebrew Workshop](homebrew-workshop.md) is the largest AI-integrated feature: a content creation platform where players build custom game mechanics through a 7-step wizard, with AI assistance for translation (natural language to structured config) and balance feedback. Homebrew content runs on the same engine as official content, with no distinction in rendering or behavior.
 
 ## Delivery and Process
 
-500+ story points delivered across 13+ sprints at a sustained velocity of ~22 SP/week, as a solo founder handling product, design, engineering, and QA. 630+ commits spanning 6 months of continuous development. Velocity stabilized after sprint 3 as codebase patterns compounded. The largest item in any sprint was capped at 8 SP; anything bigger was split. Every story had explicit acceptance criteria, and "done" meant live in production with passing audits.
+357 story points delivered in the first 16 weeks, an average of about 22 SP/week across uneven sprints, as a solo founder handling product, design, engineering, and QA. 660+ commits over 13 months of development. Velocity stabilized after sprint 3 as codebase patterns compounded. The largest item in any sprint was capped at 8 SP; anything bigger was split. Every story had explicit acceptance criteria, and "done" meant live in production with passing audits.
 
-GitHub Issues served as backlog, sprint board, and documentation. No Jira, no Linear. Pre-commit hooks and 1,990 automated tests across 44 test suites replaced the second pair of eyes that a solo project does not have. Full sprint breakdown and estimation methodology are in the [delivery metrics](delivery/).
+GitHub Issues served as backlog, sprint board, and documentation. No Jira, no Linear. Pre-commit hooks and 1,990 frontend tests across 44 suites replaced the second pair of eyes that a solo project does not have. Full sprint breakdown and estimation methodology are in the [delivery metrics](delivery/).
 
 ## Quality and Compliance
 
@@ -163,7 +163,7 @@ Two audit scripts (6 rules for the main codebase, 9 for campaign frames) run as 
 | Frontend | React 18, Tailwind CSS |
 | Backend | Firebase (Firestore, Auth, Cloud Functions, Hosting) |
 | Real-time | Firebase Realtime Database |
-| AI / ML | LangGraph (Python), Gemini 2.0 Flash, Imagen 3 |
+| AI / ML | LangGraph (Python), Gemini 2.5 Flash, Gemini 2.5 Flash Image, SDXL |
 | Bot | Node.js Discord Bot |
 | AI Service | Python, FastAPI, LangGraph |
 | Testing | Jest, React Testing Library |

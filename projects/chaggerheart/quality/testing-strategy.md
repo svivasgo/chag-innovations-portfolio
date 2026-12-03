@@ -2,7 +2,7 @@
 
 ## Overview
 
-Chaggerheart uses Jest and React Testing Library (RTL) as its primary testing stack. The suite currently has 90+ automated tests covering component rendering, engine logic, schema validation, and compliance rules. Tests run in CI on pull requests and locally via the pre-commit hook.
+Chaggerheart uses Jest and React Testing Library (RTL) as its primary testing stack. The frontend suite had 1,990 tests across 44 suites as of July 2026, covering component rendering, engine logic, schema validation, and compliance rules. The compliance audits run on every commit through the pre-commit hook; the full suite runs separately.
 
 ---
 
@@ -38,7 +38,7 @@ The engine tests use plain JavaScript objects as fixtures rather than full React
 
 ## Compliance Tests
 
-The six compliance rules described in the compliance tooling document are encoded as Jest tests in addition to running in the audit script. This gives the same checks two chances to catch a violation: at commit time via the pre-commit hook, and in CI via the test run.
+The six compliance rules described in the compliance tooling document are encoded as Jest tests in addition to running in the audit script. This gives the same checks two chances to catch a violation: at commit time via the pre-commit hook, and again whenever the full suite runs.
 
 The compliance tests scan the source tree directly, the same way the audit script does, and assert that zero violations are found. If a new pattern component is added without a barrel export, or a raw button element appears in a pattern directory, the compliance test fails with the file and line number included in the error output.
 
@@ -59,7 +59,7 @@ Husky runs two checks before every commit:
 1. The main compliance audit (6 rules)
 2. The campaign frame audit (9 rules)
 
-If either exits with a non-zero code, the commit is blocked and the developer sees the specific violations. The test suite itself runs in CI rather than pre-commit, since the full Jest run is too slow for a blocking hook.
+If either exits with a non-zero code, the commit is blocked and the developer sees the specific violations. The full test suite runs separately rather than in the hook, since the full Jest run is too slow to block every commit.
 
 ---
 

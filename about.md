@@ -1,10 +1,10 @@
 # About Santiago
 
-**Santiago Vivas-Gonzalez** is a Product Manager who builds, with 5+ years specializing in AI/ML/LLM, 0→1, and multi-tenant SaaS. He's based in Chicago and currently works at Capital One on AI/ML platform analytics, strategy, and operations while building Chag Innovations LLC on the side.
+**Santiago Vivas-Gonzalez** is an AI Product Builder at Evernorth Health Services (Cigna), where he reimagines and builds healthcare products and services in an AI-native modality. He works in a forward-deployed model in Cigna's AI Innovation Office: embedded with business teams, building agentic workflows alongside them, and owning each solution from discovery to production. On the side, he designs and ships consumer AI products through Chag Innovations LLC.
 
 ## Background
 
-Santiago has shipped product across enterprise AI/ML platforms (Capital One), SaaS data visualization (Golden Software), MedTech (Stryker), and 0-to-1 startups (Chag Innovations, Bumpin).
+Santiago has shipped product across enterprise healthcare AI (Evernorth), enterprise AI/ML platforms (Capital One), SaaS data visualization (Golden Software), MedTech (Stryker), and 0-to-1 startups (Chag Innovations, White Frog Game Studios, Bumpin).
 
 At Capital One, he built the analytics function from zero for an org serving 12,000+ data scientists and ML engineers across 7 multi-tenant platform towers, surfacing 73 zombie features (23.7% operational compute waste) and ~$247K/yr in recurring compute savings. He then led the enterprise rollout of AI-powered development tools to 16,000+ associates at 80% adoption in one month.
 
@@ -18,12 +18,19 @@ He holds a Master of Product Design & Development Management from Northwestern a
 
 Santiago founded Chag Innovations because he wanted to build, not just spec. Most product managers hand off requirements and wait. Santiago writes production React and Python, designs the UX, architects the AI pipelines, runs his own sprints, deploys to production, and responds to user feedback, all as a solo founder.
 
-Chaggerheart is the result: a live product with 65% first-session character creation, 95% of post-launch organic acquisition arriving after the AI-rebrand, 1,990 automated tests across 44 suites, and a 5-agent LangGraph pipeline running session audio into a structured campaign journal at zero infra cost through MVP.
+The products so far:
 
-The studio's thesis is straightforward: small, underserved communities deserve well-built software, and a product manager who can also engineer is the fastest path to giving it to them.
+- **[Juana](projects/juana/)**, a group trip planner members can operate from their own Claude or ChatGPT through a remote MCP connector.
+- **[Chaggerheart](projects/chaggerheart/)**, a tabletop RPG companion with a 5-agent LangGraph pipeline that turns session audio into a structured campaign journal, at zero infra cost through MVP.
+- **Lifer Quest**, a bird-collecting card battler built on the player's own eBird sightings.
+- **Ant Game**, a real-time strategy game he is building with two co-founders at White Frog Game Studios.
+
+The studio's thesis is straightforward: small, underserved communities deserve well-built software, and a product person who can also engineer is the fastest path to giving it to them.
 
 ## Links
 
 - [LinkedIn](https://www.linkedin.com/in/santiagovivas/)
 - [Portfolio](https://svivas.web.app)
+- [Juana](https://juana-planner.web.app)
 - [Chaggerheart](https://chaggerheart.com)
+- [Lifer Quest](https://liferquest.web.app)
